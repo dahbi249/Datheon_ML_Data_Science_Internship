@@ -1,150 +1,117 @@
-# Wine Classification — Machine Learning Internship
+# Task 1 — Multi-Class Classification Benchmark
 
-## 1. Project Overview
+## Overview
 
-This project implements a multiclass classification system using the Wine dataset from Scikit-learn.
+This task implements an end-to-end multi-class classification pipeline using the **Iris dataset** and Scikit-learn.
 
-The objective is to predict the class of a wine sample based on 13 chemical features using two machine learning algorithms:
+The objective is to explore the dataset, preprocess the features, train and evaluate two classification models, and visualize their performance.
 
-- Logistic Regression
-- Decision Tree Classifier
+## Dataset
 
-This project was completed as part of the Datheon Machine Learning & Data Science Internship.
+- **Dataset:** Iris
+- **Source:** [Seaborn Iris CSV](https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv)
+- **Original samples:** 150
+- **Samples after duplicate removal:** 149
+- **Features:** 4 numerical features
+- **Target:** `species`
+- **Classes:** Setosa, Versicolor, Virginica
 
-## 2. Dataset
+One duplicate row was identified and removed during data cleaning. The cleaned dataset contains:
 
-The Wine dataset contains:
-
-- 178 samples
-- 13 numerical input features
-- 3 target classes
-- No missing values
-- No duplicate rows
-
-The dataset was loaded directly from `sklearn.datasets`.
-
-### Class Distribution
-
-| Class | Samples |
+| Species | Samples |
 |---|---:|
-| Class 0 | 59 |
-| Class 1 | 71 |
-| Class 2 | 48 |
+| Setosa | 50 |
+| Versicolor | 50 |
+| Virginica | 49 |
+| **Total** | **149** |
 
-## 3. Technologies Used
+No missing values were found.
 
-- Python 3.11
-- NumPy
+## Technologies
+
+- Python
 - Pandas
+- NumPy
 - Matplotlib
 - Seaborn
 - Scikit-learn
-- Jupyter Notebook
 
-## 4. Methodology
+## Workflow
 
-### Data Exploration
-- Inspected dataset dimensions, feature names, and data types.
-- Analyzed class distribution.
-- Checked missing values and duplicate rows.
-- Examined descriptive statistics, feature distributions, and correlations.
+1. Load the Iris dataset from the provided CSV source.
+2. Perform exploratory data analysis (EDA).
+3. Inspect missing values and duplicate rows.
+4. Remove duplicate records.
+5. Visualize feature relationships using a pairplot.
+6. Separate features and target labels.
+7. Split the dataset into training and testing sets using stratification.
+8. Apply `StandardScaler` to the features for Logistic Regression.
+9. Train and evaluate Logistic Regression and Decision Tree classifiers.
+10. Compare model performance using classification metrics.
+11. Visualize confusion matrices and decision boundaries.
 
-### Data Preprocessing
-- Separated features and target labels.
-- Split the dataset into training (80%) and testing (20%) sets.
-- Used stratified splitting to preserve class proportions.
-- Applied StandardScaler for Logistic Regression.
-- Used the original unscaled features for Decision Tree.
+## Data Preprocessing
 
-### Model Training
-Two classification algorithms were trained:
+The dataset was divided into:
 
-1. Logistic Regression
-2. Decision Tree Classifier
+- **Training set:** 80% — 119 samples
+- **Testing set:** 20% — 30 samples
 
-### Evaluation
-Models were evaluated using:
+A stratified split was used to preserve class proportions.
+
+`StandardScaler` was fitted on the training data and then applied to the training and testing data. This prevents information from the test set from influencing the scaling process.
+
+Logistic Regression was trained using scaled features. Decision Tree was trained using the original numerical features because tree-based models do not require feature scaling.
+
+## Models
+
+### 1. Logistic Regression
+
+A multi-class Logistic Regression model was trained using Scikit-learn.
+
+### 2. Decision Tree Classifier
+
+A Decision Tree classifier was trained using Scikit-learn.
+
+Both models used a fixed random state for reproducibility.
+
+## Evaluation Metrics
+
+The models were evaluated using:
 
 - Accuracy
-- Weighted Precision
-- Weighted Recall
-- Weighted F1-score
-- Confusion Matrix
-- Five-fold Stratified Cross-Validation
+- Precision
+- Recall
+- F1-score
+- Confusion matrix
 
-Decision boundaries were also visualized using two selected features: `alcohol` and `flavanoids`.
+Macro-averaged precision, recall, and F1-score were used for model comparison.
 
-## 5. Model Performance
+## Results
 
-### Test Set Results
+| Model | Accuracy | Macro Precision | Macro Recall | Macro F1 |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 0.9333 | 0.9333 | 0.9333 | 0.9333 |
+| Decision Tree | 0.9333 | 0.9333 | 0.9333 | 0.9333 |
 
-| Metric | Logistic Regression | Decision Tree |
-|---|---:|---:|
-| Accuracy | 97.22% | 94.44% |
-| Weighted Precision | 97.41% | 95.14% |
-| Weighted Recall | 97.22% | 94.44% |
-| Weighted F1-score | 97.20% | 94.50% |
+Both models correctly classified 28 out of 30 test samples.
 
-### Cross-Validation Results
+The two models achieved the same evaluation scores on this test split.
 
-Five-fold stratified cross-validation was performed on the training data.
+## Visualizations
 
-| Metric | Logistic Regression | Decision Tree |
-|---|---:|---:|
-| Mean Accuracy | 97.91% | 90.22% |
-| Standard Deviation | 0.0277 | 0.0586 |
+The project includes:
 
-## 6. Results and Observations
+- **Pairplot:** Exploration of relationships between numerical features and species.
+- **Confusion matrices:** Visualization of correct and incorrect predictions for each model.
+- **Decision boundaries:** Two-dimensional visualization using Petal Length and Petal Width.
 
-Logistic Regression achieved the best performance in this experiment.
+The decision boundary visualizations use two selected features for graphical interpretation. The benchmark models were trained using all four numerical features.
 
-It obtained 97.22% test accuracy and 97.91% mean cross-validation accuracy.
+## Conclusion
 
-The Decision Tree achieved 94.44% test accuracy and 90.22% mean cross-validation accuracy.
+Both Logistic Regression and Decision Tree achieved an accuracy of 93.33% on the test set.
 
-The cross-validation results also showed that Logistic Regression had lower variation across folds.
+The exploratory analysis showed that Petal Length and Petal Width are particularly useful for distinguishing Iris species. Setosa is clearly separated in these feature dimensions, while Versicolor and Virginica show some overlap.
 
-The decision-boundary visualizations demonstrated the difference between the two algorithms:
-
-- Logistic Regression produced relatively smooth, linear decision boundaries.
-- Decision Tree produced more irregular, threshold-based decision regions.
-
-The decision-boundary experiment used only two features for visualization, whereas the main classification models used all 13 features.
-
-## 7. Project Structure
-
-```text
-Task_1_Classification/
-├── notebooks/
-│   └── 01_wine_classification.ipynb
-├── src/
-├── results/
-│   ├── confusion_matrix_logistic.png
-│   ├── confusion_matrix_tree.png
-│   ├── decision_boundaries.png
-│   ├── model_comparison.csv
-│   └── cross_validation_results.csv
-└── README.md
-```
-
-## 8. How to Run
-
-1. Clone the repository.
-2. Activate the project's Python virtual environment.
-3. Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-4. Open `01_wine_classification.ipynb` in VS Code or Jupyter.
-5. Select the project's Python environment.
-6. Run all notebook cells.
-
-## 9. Conclusion
-
-This project provided practical experience with the complete multiclass classification workflow, including exploratory data analysis, preprocessing, model training, evaluation, cross-validation, and visualization.
-
-Logistic Regression performed better than the default Decision Tree configuration on this dataset and train/test split.
-
-Further experiments could investigate hyperparameter tuning and additional classification algorithms.
+This task demonstrates a complete classification workflow, from loading and cleaning data to training, evaluation, comparison, and visualization.
